@@ -1,0 +1,79 @@
+---
+import { en } from '../i18n/en';
+
+const features = [
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v3M17.5 20v.01"/><path d="M14 17.5h3M20 17.5h.01"/></svg>`,
+    titleKey: 'features.erd.title',
+    descKey: 'features.erd.desc',
+    title: en.features.erd.title,
+    desc: en.features.erd.desc,
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>`,
+    titleKey: 'features.sql.title',
+    descKey: 'features.sql.desc',
+    title: en.features.sql.title,
+    desc: en.features.sql.desc,
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    titleKey: 'features.version.title',
+    descKey: 'features.version.desc',
+    title: en.features.version.title,
+    desc: en.features.version.desc,
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    titleKey: 'features.comment.title',
+    descKey: 'features.comment.desc',
+    title: en.features.comment.title,
+    desc: en.features.comment.desc,
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+    titleKey: 'features.permission.title',
+    descKey: 'features.permission.desc',
+    title: en.features.permission.title,
+    desc: en.features.permission.desc,
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+    titleKey: 'features.db.title',
+    descKey: 'features.db.desc',
+    title: en.features.db.title,
+    desc: en.features.db.desc,
+  },
+] as const;
+---
+
+<section class="section-shell border-t border-white/[0.04]">
+  <div class="section-inner">
+    <!-- Header -->
+    <div class="mb-12 text-center md:mb-16">
+      <span class="section-kicker" data-i18n="features.label">{en.features.label}</span>
+      <h2 class="section-title mt-3">
+        <span class="grad-text" data-i18n="features.title">{en.features.title}</span>
+      </h2>
+      <p class="section-copy mt-4" data-i18n="features.sub">{en.features.sub}</p>
+    </div>
+
+    <!-- 3x2 Grid -->
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map(({ icon, titleKey, descKey, title, desc }) => (
+        <article
+          class="panel-card card-top-line relative rounded-2xl p-6 transition-colors
+                 hover:border-white/[0.1] hover:bg-white/[0.04]"
+        >
+          <div
+            class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl
+                   border border-white/[0.08] bg-blue-deep/20 text-blue-accent"
+            set:html={icon}
+          />
+          <h3 class="mb-2 text-base font-bold text-white" data-i18n={titleKey}>{title}</h3>
+          <p class="text-sm leading-relaxed text-white/60" data-i18n={descKey}>{desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
