@@ -1,0 +1,94 @@
+---
+import { en } from '../i18n/en';
+
+const features = [
+  { key: 'collab.feat1', text: en.collab.feat1, icon: '⟳' },
+  { key: 'collab.feat2', text: en.collab.feat2, icon: '●' },
+  { key: 'collab.feat3', text: en.collab.feat3, icon: '↩' },
+  { key: 'collab.feat4', text: en.collab.feat4, icon: '⊕' },
+] as const;
+---
+
+<section class="section-shell border-t border-white/[0.04]"
+  style="background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(29,78,216,0.15) 0%, transparent 70%);">
+  <div class="section-inner">
+    <!-- Header -->
+    <div class="mb-12 text-center md:mb-16">
+      <span class="section-kicker" data-i18n="collab.label">{en.collab.label}</span>
+      <h2 class="section-title mt-3">
+        <span class="grad-text block" data-i18n="collab.title1">{en.collab.title1}</span>
+        <span class="grad-text block" data-i18n="collab.title2">{en.collab.title2}</span>
+      </h2>
+      <p class="section-copy mt-4" data-i18n="collab.sub">{en.collab.sub}</p>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <!-- Left: Feature list -->
+      <div>
+        <ul class="space-y-5">
+          {features.map(({ key, text, icon }) => (
+            <li class="flex items-start gap-4">
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full
+                       border border-white/[0.1] bg-white/[0.04] text-blue-accent text-sm"
+                aria-hidden="true"
+              >{icon}</span>
+              <span class="text-base text-white/80 leading-relaxed" data-i18n={key}>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Right: Collaboration mockup -->
+      <div
+        class="panel-card overflow-hidden rounded-2xl"
+        style="box-shadow: 0 0 60px rgba(14,165,233,0.08), 0 40px 80px rgba(0,0,0,0.4);"
+      >
+        <!-- Mockup header -->
+        <div class="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-4 py-3">
+          <span class="text-xs font-semibold text-white/60">project_db.erd</span>
+          <!-- Online avatars -->
+          <div class="flex -space-x-2">
+            <div class="h-6 w-6 rounded-full border-2 border-[#0a0e1a] bg-[#f97316] flex items-center justify-center text-[9px] text-white font-bold">A</div>
+            <div class="h-6 w-6 rounded-full border-2 border-[#0a0e1a] bg-[#8b5cf6] flex items-center justify-center text-[9px] text-white font-bold">B</div>
+            <div class="h-6 w-6 rounded-full border-2 border-[#0a0e1a] bg-[#22c55e] flex items-center justify-center text-[9px] text-white font-bold">C</div>
+            <div class="h-6 w-6 rounded-full border-2 border-[#0a0e1a] bg-white/[0.1] flex items-center justify-center text-[9px] text-white/60">+2</div>
+          </div>
+        </div>
+        <!-- Canvas area -->
+        <div class="relative bg-[#080d18] p-6" style="min-height: 240px;" aria-label="Real-time collaboration mockup">
+          <!-- Cursor A -->
+          <div class="absolute left-[38%] top-[30%] flex items-start gap-1">
+            <svg class="h-4 w-4 text-[#f97316]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M2 2l5 12 2-4 4-2L2 2z"/>
+            </svg>
+            <span class="rounded bg-[#f97316] px-1.5 py-0.5 text-[9px] font-bold text-white">Alex</span>
+          </div>
+          <!-- Cursor B -->
+          <div class="absolute left-[62%] top-[55%] flex items-start gap-1">
+            <svg class="h-4 w-4 text-[#8b5cf6]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M2 2l5 12 2-4 4-2L2 2z"/>
+            </svg>
+            <span class="rounded bg-[#8b5cf6] px-1.5 py-0.5 text-[9px] font-bold text-white">Bob</span>
+          </div>
+          <!-- Table mockup -->
+          <div class="mx-auto w-48 rounded-lg border border-blue-muted/30 bg-blue-deep/10">
+            <div class="border-b border-blue-muted/20 bg-blue-deep/20 px-3 py-1.5 text-center text-xs font-bold text-blue-accent">
+              users
+            </div>
+            <div class="space-y-0.5 p-2 text-[10px] text-white/50 font-mono">
+              <div>id (PK)</div>
+              <div>name</div>
+              <div>email</div>
+            </div>
+          </div>
+          <!-- Placeholder label -->
+          <p class="absolute bottom-3 right-3 text-[9px] text-white/30" data-i18n="collab.mockupLabel">
+            {en.collab.mockupLabel}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
