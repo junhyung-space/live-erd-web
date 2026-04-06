@@ -1,0 +1,262 @@
+---
+interface Props {
+  titleEn?: string;
+  titleKo?: string;
+  descriptionEn?: string;
+  descriptionKo?: string;
+}
+
+const {
+  titleEn = 'Live ERD — Real-time collaborative database design tool',
+  titleKo = 'Live ERD — 실시간 협업 데이터베이스 설계 도구',
+  descriptionEn = 'Collaborate on your database schema in real time. No conflicts, no waiting.',
+  descriptionKo = '여러 사람이 동시에 ERD를 편집하고, 변경 사항이 즉시 반영됩니다.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descriptionEn} />
+    <title>{titleEn}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-bg-primary text-text-primary font-sans antialiased"
+    data-title-en={titleEn}
+    data-title-ko={titleKo}
+    data-description-en={descriptionEn}
+    data-description-ko={descriptionKo}
+  >
+    <slot />
+
+    <script>
+      import { ko } from '../i18n/ko';
+      import { en } from '../i18n/en';
+
+      type Lang = 'ko' | 'en';
+
+      function detectLang(): Lang {
+        const saved = localStorage.getItem('live-erd-lang') as Lang | null;
+        if (saved === 'ko' || saved === 'en') return saved;
+        return navigator.language.startsWith('ko') ? 'ko' : 'en';
+      }
+
+      function applyLang(lang: Lang) {
+        const t = lang === 'ko' ? ko : en;
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n!;
+          const value = key.split('.').reduce((obj: any, k) => obj?.[k], t);
+          if (typeof value === 'string') el.textContent = value;
+        });
+        document.documentElement.lang = lang;
+        localStorage.setItem('live-erd-lang', lang);
+        const body = document.body;
+        const title = body.dataset[lang === 'ko' ? 'titleKo' : 'titleEn'];
+        const description = body.dataset[lang === 'ko' ? 'descriptionKo' : 'descriptionEn'];
+        if (title) document.title = title;
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta && description) descMeta.setAttribute('content', description);
+        updateLangToggle(lang);
+      }
+
+      function updateLangToggle(lang: Lang) {
+        document.querySelectorAll<HTMLElement>('[data-lang-toggle-label]').forEach((label) => {
+          label.textContent = lang === 'ko' ? '한국어' : 'English';
+        });
+        document.querySelectorAll<HTMLElement>('[data-lang-toggle]').forEach((toggle) => {
+          toggle.setAttribute('aria-label', lang === 'ko' ? 'Switch language to English' : 'Switch language to Korean');
+        });
+      }
+
+      function setMobileMenuOpen(open: boolean) {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const panel = document.getElementById('mobile-menu-panel');
+        const iconHamburger = document.getElementById('menu-icon-hamburger');
+        const iconX = document.getElementById('menu-icon-x');
+        if (!toggle || !panel) return;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        panel.classList.toggle('is-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+        iconHamburger?.classList.toggle('hidden', open);
+        iconX?.classList.toggle('hidden', !open);
+      }
+
+      function initMobileMenu() {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const panel = document.getElementById('mobile-menu-panel');
+        if (!toggle || !panel) return;
+        setMobileMenuOpen(false);
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          setMobileMenuOpen(!expanded);
+        });
+        panel.querySelectorAll<HTMLElement>('[data-mobile-menu-close]').forEach((el) => {
+          el.addEventListener('click', () => setMobileMenuOpen(false));
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 768) setMobileMenuOpen(false);
+        });
+      }
+
+      const currentLang = detectLang();
+      applyLang(currentLang);
+      initMobileMenu();
+
+      document.querySelectorAll<HTMLElement>('[data-lang-toggle]').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const next: Lang = (localStorage.getItem('live-erd-lang') as Lang) === 'ko' ? 'en' : 'ko';
+          applyLang(next);
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-brand: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --surface-base: #050914;
+    --surface-page: #07101d;
+    --surface-panel: rgba(255, 255, 255, 0.035);
+    --surface-panel-strong: rgba(255, 255, 255, 0.055);
+    --border-soft: rgba(108, 148, 255, 0.14);
+    --border-strong: rgba(108, 148, 255, 0.24);
+    --text-strong: rgba(248, 250, 252, 0.98);
+    --text-body: rgba(226, 232, 240, 0.9);
+    --text-soft: rgba(198, 210, 227, 0.78);
+    --text-faint: rgba(128, 145, 170, 0.84);
+    --accent-blue: #6bb8ff;
+    --accent-cyan: #87e8ff;
+    --accent-line: rgba(107, 184, 255, 0.36);
+    --accent-glow: rgba(39, 110, 255, 0.18);
+    --section-px: clamp(1rem, 2.8vw, 4rem);
+    --section-py: clamp(4rem, 8vw, 6rem);
+    --content-max: 72rem;
+    --copy-max: 42rem;
+    --title-fluid-lg: clamp(2rem, 5vw, 3.5rem);
+    --title-fluid-md: clamp(1.875rem, 4vw, 3rem);
+  }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top right, rgba(31, 88, 255, 0.14), transparent 22%),
+      radial-gradient(circle at top left, rgba(64, 224, 255, 0.07), transparent 18%),
+      linear-gradient(180deg, var(--surface-base) 0%, var(--surface-page) 52%, #07101b 100%);
+    color: var(--text-strong);
+    font-family: var(--font-body);
+  }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  .brand-mark {
+    font-family: var(--font-brand);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--text-strong);
+  }
+  .section-shell {
+    padding-inline: var(--section-px);
+    padding-block: var(--section-py);
+  }
+  .section-inner {
+    width: min(100%, var(--content-max));
+    margin-inline: auto;
+  }
+  .section-kicker {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(74, 127, 255, 0.08);
+    padding: 0.125rem 0.625rem;
+    color: var(--accent-cyan);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: var(--font-brand);
+    font-size: var(--title-fluid-md);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--text-strong);
+  }
+  .section-copy {
+    width: min(100%, var(--copy-max));
+    margin-inline: auto;
+    font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+  .hero-title {
+    max-width: min(100%, 18rem);
+    margin-inline: auto;
+    font-family: var(--font-brand);
+    font-size: clamp(2.35rem, 8.8vw, 6rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.06em;
+    text-wrap: balance;
+    color: var(--text-strong);
+  }
+  .hero-copy {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+    font-size: clamp(1rem, 3.9vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+  .panel-card {
+    border-radius: 1.25rem;
+    border: 1px solid var(--border-soft);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .grad-text {
+    background: linear-gradient(158deg, #fbfdff 22%, #b6ddff 68%, #82f3ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2156e8, #16afe8);
+    box-shadow: 0 10px 32px rgba(22, 175, 232, 0.26);
+    transition: box-shadow 150ms, transform 150ms;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 14px 42px rgba(22, 175, 232, 0.38);
+    transform: translateY(-1px);
+  }
+  .card-top-line::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+  }
+  #mobile-menu-panel {
+    transform: translateX(100%);
+    transition: transform 320ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  #mobile-menu-panel.is-open {
+    transform: translateX(0);
+  }
+  @media (min-width: 640px) {
+    .hero-title { max-width: min(100%, 30rem); }
+  }
+  @media (min-width: 1024px) {
+    .hero-title { max-width: min(100%, 56rem); }
+  }
+</style>
