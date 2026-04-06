@@ -1,0 +1,30 @@
+---
+import { en } from '../i18n/en';
+import { SERVICE_URL } from '../config/site';
+---
+
+<section
+  class="section-shell border-t border-white/[0.04] text-center"
+  style="background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(29,78,216,0.2) 0%, transparent 65%);"
+>
+  <div class="section-inner">
+    <h2 class="section-title mb-4">
+      <span class="grad-text" data-i18n="cta.title">{en.cta.title}</span>
+    </h2>
+    <p class="section-copy mb-10" data-i18n="cta.sub">{en.cta.sub}</p>
+    <a
+      href={SERVICE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-primary inline-flex items-center gap-2 rounded-xl
+             px-10 py-4 text-base font-bold text-white sm:px-12 sm:py-5 sm:text-lg"
+      data-i18n="cta.button"
+    >
+      {en.cta.button}
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true">
+        <path d="M4 10h12M11 5l5 5-5 5"/>
+      </svg>
+    </a>
+  </div>
+</section>
