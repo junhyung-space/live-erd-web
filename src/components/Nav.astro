@@ -5,7 +5,7 @@ import { SERVICE_URL } from '../config/site';
 
 <nav
   class="sticky top-0 z-50 px-4 py-3 sm:px-6 md:px-10 lg:px-16
-         border-b border-white/[0.07] bg-[#07101b]/82 backdrop-blur-2xl"
+         border-b border-border bg-white/95 backdrop-blur-xl"
 >
   <div class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 md:gap-6">
     <!-- Wordmark -->
@@ -19,9 +19,10 @@ import { SERVICE_URL } from '../config/site';
     <button
       id="mobile-menu-toggle"
       type="button"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08]
-             bg-white/[0.035] text-white/96 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
-             transition-colors hover:border-white/18 hover:bg-white/[0.06] hover:text-white md:hidden"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full
+             border border-border bg-bg-secondary text-text-secondary
+             transition-colors hover:border-border-strong hover:bg-bg-muted
+             hover:text-text-primary md:hidden"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="mobile-menu-panel"
@@ -41,16 +42,16 @@ import { SERVICE_URL } from '../config/site';
       <button
         data-lang-toggle
         type="button"
-        class="group inline-flex h-8 items-center gap-1.5 rounded-full border border-white/[0.08]
-               bg-white/[0.03] px-2.5 text-[11px] font-semibold text-white/90
-               shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] cursor-pointer
-               transition-all duration-150 hover:border-white/[0.16] hover:bg-white/[0.05]
-               hover:text-white active:scale-[0.98] sm:h-9 sm:gap-2 sm:px-3 sm:text-[12px]"
+        class="group inline-flex h-9 items-center gap-2 rounded-full
+               border border-border bg-bg-secondary px-3 text-[12px] font-medium
+               text-text-secondary cursor-pointer
+               transition-all duration-150 hover:border-border-strong
+               hover:bg-bg-muted hover:text-text-primary active:scale-[0.98]"
         aria-label="Toggle language"
       >
         <span
-          class="flex h-5 w-5 items-center justify-center rounded-full border border-white/[0.06]
-                 bg-[#13213b] text-[#a8dcff] transition-colors group-hover:bg-[#162846]"
+          class="flex h-5 w-5 items-center justify-center rounded-full
+                 bg-bg-muted text-brand transition-colors group-hover:bg-[#e0e7ff]"
           aria-hidden="true"
         >
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -60,19 +61,13 @@ import { SERVICE_URL } from '../config/site';
           </svg>
         </span>
         <span data-lang-toggle-label class="tracking-[0.01em]">English</span>
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"
-             stroke-linecap="round" stroke-linejoin="round"
-             class="h-3 w-3 opacity-70 transition-transform group-hover:translate-x-[1px]" aria-hidden="true">
-          <path d="M4 2.5 8 6 4 9.5"/>
-        </svg>
       </button>
 
       <a
         href={SERVICE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-primary inline-flex h-8 items-center rounded-lg px-3 text-[11px] font-semibold
-               text-white sm:h-9 sm:px-3.5 sm:text-sm"
+        class="btn-primary inline-flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white"
         data-i18n="nav.cta"
       >
         {en.nav.cta}
@@ -84,18 +79,19 @@ import { SERVICE_URL } from '../config/site';
 <!-- Full-screen mobile menu panel -->
 <div
   id="mobile-menu-panel"
-  class="fixed inset-0 z-[60] flex flex-col bg-[#060b14]/94 backdrop-blur-2xl md:hidden"
+  class="fixed inset-0 z-[60] flex flex-col bg-white md:hidden"
   aria-hidden="true"
 >
-  <div class="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-3 sm:px-6">
+  <div class="flex shrink-0 items-center justify-between border-b border-border px-4 py-3 sm:px-6">
     <a href="/" class="brand-mark text-base no-underline sm:text-lg" data-mobile-menu-close>
       LIVE ERD
     </a>
     <button
       data-mobile-menu-close
       type="button"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08]
-             bg-white/[0.03] text-white/96 transition-colors hover:border-white/[0.18] hover:bg-white/[0.06]"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full
+             border border-border bg-bg-secondary text-text-secondary transition-colors
+             hover:border-border-strong hover:bg-bg-muted"
       aria-label="Close menu"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -105,14 +101,14 @@ import { SERVICE_URL } from '../config/site';
     </button>
   </div>
 
-  <div class="shrink-0 border-t border-white/[0.06] px-4 pb-8 pt-4 sm:px-6 mt-auto">
+  <div class="shrink-0 border-t border-border px-4 pb-8 pt-4 sm:px-6 mt-auto">
     <div class="grid grid-cols-2 gap-3">
       <button
         data-lang-toggle
         type="button"
-        class="inline-flex h-12 items-center justify-center rounded-2xl border border-white/[0.12]
-               bg-white/[0.03] text-sm font-semibold text-white transition-colors
-               hover:border-white/[0.18] hover:bg-white/[0.05]"
+        class="inline-flex h-12 items-center justify-center rounded-2xl
+               border border-border bg-bg-secondary text-sm font-medium text-text-primary
+               transition-colors hover:border-border-strong hover:bg-bg-muted"
         aria-label="Toggle language"
       >
         <span data-lang-toggle-label>English</span>

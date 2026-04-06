@@ -7,10 +7,10 @@ interface Props {
 }
 
 const {
-  titleEn = 'Live ERD — Real-time collaborative database design tool',
-  titleKo = 'Live ERD — 실시간 협업 데이터베이스 설계 도구',
-  descriptionEn = 'Collaborate on your database schema in real time. No conflicts, no waiting.',
-  descriptionKo = '여러 사람이 동시에 ERD를 편집하고, 변경 사항이 즉시 반영됩니다.',
+  titleEn = 'Live ERD - Real-time collaborative ERD workspace for modern teams',
+  titleKo = 'Live ERD - 팀이 함께 설계하는 실시간 ERD 워크스페이스',
+  descriptionEn = 'Design ERDs with your team, review changes together, and manage feedback in one place.',
+  descriptionKo = '팀과 함께 ERD를 설계하고, 변경 사항을 함께 확인하며, 피드백까지 한곳에서 관리하세요.',
 } = Astro.props;
 ---
 
@@ -126,34 +126,16 @@ const {
   :root {
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-brand: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --surface-base: #050914;
-    --surface-page: #07101d;
-    --surface-panel: rgba(255, 255, 255, 0.035);
-    --surface-panel-strong: rgba(255, 255, 255, 0.055);
-    --border-soft: rgba(108, 148, 255, 0.14);
-    --border-strong: rgba(108, 148, 255, 0.24);
-    --text-strong: rgba(248, 250, 252, 0.98);
-    --text-body: rgba(226, 232, 240, 0.9);
-    --text-soft: rgba(198, 210, 227, 0.78);
-    --text-faint: rgba(128, 145, 170, 0.84);
-    --accent-blue: #6bb8ff;
-    --accent-cyan: #87e8ff;
-    --accent-line: rgba(107, 184, 255, 0.36);
-    --accent-glow: rgba(39, 110, 255, 0.18);
     --section-px: clamp(1rem, 2.8vw, 4rem);
-    --section-py: clamp(4rem, 8vw, 6rem);
+    --section-py: clamp(3rem, 8vw, 6rem);
     --content-max: 72rem;
     --copy-max: 42rem;
     --title-fluid-lg: clamp(2rem, 5vw, 3.5rem);
     --title-fluid-md: clamp(1.875rem, 4vw, 3rem);
   }
   body {
-    min-height: 100vh;
-    background:
-      radial-gradient(circle at top right, rgba(31, 88, 255, 0.14), transparent 22%),
-      radial-gradient(circle at top left, rgba(64, 224, 255, 0.07), transparent 18%),
-      linear-gradient(180deg, var(--surface-base) 0%, var(--surface-page) 52%, #07101b 100%);
-    color: var(--text-strong);
+    background-color: #ffffff;
+    color: #0f172a;
     font-family: var(--font-body);
   }
   a, button { -webkit-tap-highlight-color: transparent; }
@@ -161,7 +143,7 @@ const {
     font-family: var(--font-brand);
     font-weight: 700;
     letter-spacing: 0.16em;
-    color: var(--text-strong);
+    color: #4a4fa3;
   }
   .section-shell {
     padding-inline: var(--section-px);
@@ -175,10 +157,10 @@ const {
     display: inline-block;
     margin-bottom: 0.75rem;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: rgba(74, 127, 255, 0.08);
-    padding: 0.125rem 0.625rem;
-    color: var(--accent-cyan);
+    border: 1px solid rgba(74, 79, 163, 0.2);
+    background: rgba(74, 79, 163, 0.06);
+    padding: 0.2rem 0.75rem;
+    color: #4a4fa3;
     font-size: 0.625rem;
     font-weight: 700;
     letter-spacing: 0.18em;
@@ -188,63 +170,69 @@ const {
     font-family: var(--font-brand);
     font-size: var(--title-fluid-md);
     font-weight: 700;
-    line-height: 1.06;
+    line-height: 1.08;
     letter-spacing: -0.04em;
-    color: var(--text-strong);
+    color: #0f172a;
   }
   .section-copy {
     width: min(100%, var(--copy-max));
     margin-inline: auto;
     font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
     line-height: 1.7;
-    color: var(--text-soft);
+    color: #475569;
   }
   .hero-title {
     max-width: min(100%, 18rem);
     margin-inline: auto;
     font-family: var(--font-brand);
-    font-size: clamp(2.35rem, 8.8vw, 6rem);
+    font-size: clamp(1.9rem, 7vw, 6rem);
     font-weight: 700;
-    line-height: 0.96;
+    line-height: 0.98;
     letter-spacing: -0.06em;
     text-wrap: balance;
-    color: var(--text-strong);
+    color: #0f172a;
   }
   .hero-copy {
-    width: min(100%, 34rem);
+    width: min(100%, 26rem);
     margin-inline: auto;
-    font-size: clamp(1rem, 3.9vw, 1.125rem);
-    line-height: 1.65;
-    color: var(--text-soft);
+    font-size: clamp(0.95rem, 3vw, 1.125rem);
+    line-height: 1.58;
+    color: #475569;
     text-wrap: pretty;
   }
+  /* 카드: 흰 배경 + 중립 보더 + 미세 그림자 */
   .panel-card {
     border-radius: 1.25rem;
-    border: 1px solid var(--border-soft);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
   }
+  /* 헤드라인 그라디언트: 짙은 다크 → 인디고 */
   .grad-text {
-    background: linear-gradient(158deg, #fbfdff 22%, #b6ddff 68%, #82f3ff 100%);
+    background: linear-gradient(135deg, #0f172a 20%, #4a4fa3 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+  /* CTA 버튼: 인디고 솔리드 */
   .btn-primary {
-    background: linear-gradient(135deg, #2156e8, #16afe8);
-    box-shadow: 0 10px 32px rgba(22, 175, 232, 0.26);
-    transition: box-shadow 150ms, transform 150ms;
+    background: #4a4fa3;
+    box-shadow: 0 4px 14px rgba(74, 79, 163, 0.35);
+    transition: background 150ms, box-shadow 150ms, transform 150ms;
   }
   .btn-primary:hover {
-    box-shadow: 0 14px 42px rgba(22, 175, 232, 0.38);
+    background: #3f448f;
+    box-shadow: 0 6px 20px rgba(74, 79, 163, 0.45);
     transform: translateY(-1px);
   }
+  /* 카드 상단 강조선: 중립 */
   .card-top-line::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+    height: 2px;
+    border-radius: 9999px 9999px 0 0;
+    background: linear-gradient(90deg, #e2e8f0, #c7d2fe, #e2e8f0);
   }
   #mobile-menu-panel {
     transform: translateX(100%);

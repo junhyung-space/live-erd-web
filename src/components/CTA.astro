@@ -3,21 +3,24 @@ import { en } from '../i18n/en';
 import { SERVICE_URL } from '../config/site';
 ---
 
-<section
-  class="section-shell border-t border-white/[0.04] text-center"
-  style="background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(29,78,216,0.2) 0%, transparent 65%);"
->
+<section class="section-shell border-t border-border bg-white text-center">
   <div class="section-inner">
-    <h2 class="section-title mb-4">
-      <span class="grad-text" data-i18n="cta.title">{en.cta.title}</span>
-    </h2>
+    <!-- 인디고 액센트 원 — 배경 장식 -->
+    <div
+      class="pointer-events-none mb-10 flex justify-center"
+      aria-hidden="true"
+    >
+      <div class="h-px w-32 bg-gradient-to-r from-transparent via-brand to-transparent opacity-30"></div>
+    </div>
+
+    <h2 class="section-title mb-4" data-i18n="cta.title">{en.cta.title}</h2>
     <p class="section-copy mb-10" data-i18n="cta.sub">{en.cta.sub}</p>
     <a
       href={SERVICE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      class="btn-primary inline-flex items-center gap-2 rounded-xl
-             px-10 py-4 text-base font-bold text-white sm:px-12 sm:py-5 sm:text-lg"
+      class="btn-primary inline-flex items-center gap-2.5 rounded-xl
+             px-10 py-4 text-base font-semibold text-white sm:px-12 sm:py-5 sm:text-lg"
       data-i18n="cta.button"
     >
       {en.cta.button}

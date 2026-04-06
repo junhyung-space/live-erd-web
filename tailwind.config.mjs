@@ -5,23 +5,27 @@ export default {
     extend: {
       colors: {
         bg: {
-          primary: '#0a0e1a',
-          secondary: '#0d1117',
-          dark: '#080c14',
-          darkest: '#06080f',
+          primary: '#ffffff',
+          secondary: '#f8fafc',
+          muted: '#f1f5f9',
+          darkest: '#f1f5f9',
         },
-        blue: {
-          accent: '#0ea5e9',
-          deep: '#1d4ed8',
-          muted: '#3b82f6',
-          dim: '#1e40af',
+        brand: {
+          DEFAULT: '#4a4fa3',
+          light: '#5a5fb2',
+          dark: '#3f448f',
+          dim: '#35398a',
         },
         text: {
-          primary: '#f8fafc',
-          secondary: '#94a3b8',
-          muted: '#64748b',
-          dim: '#475569',
-          darkest: '#334155',
+          primary: '#0f172a',
+          body: '#334155',
+          secondary: '#475569',
+          muted: '#94a3b8',
+          faint: '#cbd5e1',
+        },
+        border: {
+          DEFAULT: '#e2e8f0',
+          strong: '#cbd5e1',
         },
       },
     },

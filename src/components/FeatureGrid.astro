@@ -47,31 +47,28 @@ const features = [
 ] as const;
 ---
 
-<section class="section-shell border-t border-white/[0.04]">
+<section class="section-shell border-t border-border bg-bg-secondary">
   <div class="section-inner">
     <!-- Header -->
     <div class="mb-12 text-center md:mb-16">
       <span class="section-kicker" data-i18n="features.label">{en.features.label}</span>
-      <h2 class="section-title mt-3">
-        <span class="grad-text" data-i18n="features.title">{en.features.title}</span>
-      </h2>
-      <p class="section-copy mt-4" data-i18n="features.sub">{en.features.sub}</p>
+      <h2 class="section-title mt-3" data-i18n="features.title">{en.features.title}</h2>
     </div>
 
     <!-- 3x2 Grid -->
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {features.map(({ icon, titleKey, descKey, title, desc }) => (
         <article
-          class="panel-card card-top-line relative rounded-2xl p-6 transition-colors
-                 hover:border-white/[0.1] hover:bg-white/[0.04]"
+          class="panel-card card-top-line relative rounded-2xl p-6 transition-shadow
+                 hover:shadow-[0_4px_20px_rgba(15,23,42,0.08)]"
         >
           <div
             class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl
-                   border border-white/[0.08] bg-blue-deep/20 text-blue-accent"
+                   border border-border bg-bg-muted text-brand"
             set:html={icon}
           />
-          <h3 class="mb-2 text-base font-bold text-white" data-i18n={titleKey}>{title}</h3>
-          <p class="text-sm leading-relaxed text-white/60" data-i18n={descKey}>{desc}</p>
+          <h3 class="mb-2 text-base font-semibold text-text-primary" data-i18n={titleKey}>{title}</h3>
+          <p class="text-sm leading-relaxed text-text-secondary" data-i18n={descKey}>{desc}</p>
         </article>
       ))}
     </div>
